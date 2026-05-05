@@ -18,8 +18,9 @@ import argparse
 import json
 import logging
 import sys
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Dict, Iterable, List
+from typing import Any
 
 import joblib
 import pandas as pd
@@ -35,7 +36,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(
 
 DEFAULT_MODEL_PATH = PROJECT_ROOT / "models" / "heart_pipeline.pkl"
 
-SAMPLE_PATIENT: Dict[str, Any] = {
+SAMPLE_PATIENT: dict[str, Any] = {
     "age": 63,
     "sex": 1,
     "cp": 3,
@@ -62,7 +63,7 @@ def load_pipeline(path: Path | str = DEFAULT_MODEL_PATH) -> Pipeline:
     return joblib.load(p)
 
 
-def _coerce_to_dataframe(records: Iterable[Dict[str, Any]]) -> pd.DataFrame:
+def _coerce_to_dataframe(records: Iterable[dict[str, Any]]) -> pd.DataFrame:
     """Validate inputs and project them onto the expected feature order."""
     df = pd.DataFrame(list(records))
     missing = [c for c in ALL_FEATURES if c not in df.columns]
@@ -72,14 +73,14 @@ def _coerce_to_dataframe(records: Iterable[Dict[str, Any]]) -> pd.DataFrame:
 
 
 def predict(
-    pipeline: Pipeline, records: Iterable[Dict[str, Any]]
-) -> List[Dict[str, Any]]:
+    pipeline: Pipeline, records: Iterable[dict[str, Any]]
+) -> list[dict[str, Any]]:
     """Run inference and return a list of ``{prediction, confidence}`` dicts."""
     X = _coerce_to_dataframe(records)
     proba = pipeline.predict_proba(X)
     preds = pipeline.predict(X)
-    out: List[Dict[str, Any]] = []
-    for p, row in zip(preds, proba):
+    out: list[dict[str, Any]] = []
+    for p, row in zip(preds, proba, strict=False):
         confidence = float(row[int(p)])
         out.append(
             {

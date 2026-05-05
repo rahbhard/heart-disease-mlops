@@ -16,7 +16,6 @@ This module is intentionally framework-light so it can be re-used from:
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Tuple
 
 import pandas as pd
 from sklearn.compose import ColumnTransformer
@@ -79,7 +78,7 @@ def load_cleaned(csv_path: Path | str | None = None) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
-def split_features_target(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.Series]:
+def split_features_target(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
     """Split a dataframe into ``(X, y)`` using the predefined feature list."""
     missing = [c for c in ALL_FEATURES + [TARGET] if c not in df.columns]
     if missing:

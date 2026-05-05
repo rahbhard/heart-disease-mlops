@@ -12,7 +12,6 @@ from src.preprocess import (
     NUMERIC_FEATURES,
     TARGET,
     build_preprocessor,
-    load_cleaned,
     split_features_target,
 )
 

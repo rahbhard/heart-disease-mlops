@@ -25,7 +25,6 @@ import time
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any, Dict, List
 
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.responses import JSONResponse
@@ -167,7 +166,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
 
 
 @app.get("/", include_in_schema=False)
-def index() -> Dict[str, str]:
+def index() -> dict[str, str]:
     return {
         "service": "heart-disease-classifier",
         "version": APP_VERSION,
@@ -227,8 +226,8 @@ def predict_endpoint(payload: PatientFeatures, request: Request) -> PredictionRe
     )
 
 
-@app.post("/predict/batch", response_model=List[PredictionResponse])
-def predict_batch(payload: List[PatientFeatures], request: Request) -> List[PredictionResponse]:
+@app.post("/predict/batch", response_model=list[PredictionResponse])
+def predict_batch(payload: list[PatientFeatures], request: Request) -> list[PredictionResponse]:
     """Optional batch endpoint. Each record is validated independently."""
     if not getattr(app.state, "model_loaded", False):
         raise HTTPException(

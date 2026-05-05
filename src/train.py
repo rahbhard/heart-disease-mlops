@@ -24,7 +24,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 
 import joblib
 import matplotlib.pyplot as plt
@@ -71,7 +71,7 @@ EXPERIMENT_NAME = "heart-disease-classifier"
 RANDOM_STATE = 42
 
 
-def _build_grids(smoke: bool) -> Dict[str, Dict[str, Any]]:
+def _build_grids(smoke: bool) -> dict[str, dict[str, Any]]:
     """Define the candidate models and their hyper-parameter grids."""
     if smoke:
         return {
@@ -117,7 +117,7 @@ def _build_grids(smoke: bool) -> Dict[str, Dict[str, Any]]:
     }
 
 
-def _evaluate(y_true: np.ndarray, y_pred: np.ndarray, y_proba: np.ndarray) -> Dict[str, float]:
+def _evaluate(y_true: np.ndarray, y_pred: np.ndarray, y_proba: np.ndarray) -> dict[str, float]:
     """Compute the metrics required by the rubric."""
     return {
         "accuracy": float(accuracy_score(y_true, y_pred)),
@@ -159,13 +159,13 @@ def _log_plots(
 def train_one(
     name: str,
     estimator: Any,
-    param_grid: Dict[str, Any],
+    param_grid: dict[str, Any],
     X_train: pd.DataFrame,
     X_test: pd.DataFrame,
     y_train: pd.Series,
     y_test: pd.Series,
     cv: StratifiedKFold,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Train one model family inside its own MLflow run."""
     pipeline = Pipeline(
         steps=[
