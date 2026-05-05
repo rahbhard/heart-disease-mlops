@@ -1,0 +1,27 @@
+name: heart-mlops
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip=24.0
+  - pip:
+      - setuptools>=68.0,<81
+      - pandas==2.2.2
+      - numpy==1.26.4
+      - scikit-learn==1.5.0
+      - matplotlib==3.9.0
+      - seaborn==0.13.2
+      - mlflow==2.14.1
+      - joblib==1.4.2
+      - fastapi==0.111.0
+      - uvicorn[standard]==0.30.1
+      - pydantic==2.7.4
+      - python-json-logger==2.0.7
+      - prometheus-fastapi-instrumentator==7.0.0
+      - requests==2.32.3
+      - jupyter==1.0.0
+      - ipykernel==6.29.5
+      - pytest==8.2.2
+      - pytest-cov==5.0.0
+      - httpx==0.27.0
+      - ruff==0.5.0

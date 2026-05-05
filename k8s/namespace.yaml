@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: heart-mlops
+  labels:
+    name: heart-mlops
+    app.kubernetes.io/part-of: heart-disease-mlops

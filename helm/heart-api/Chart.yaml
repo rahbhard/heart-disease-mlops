@@ -1,0 +1,13 @@
+apiVersion: v2
+name: heart-api
+description: Helm chart for the Heart Disease classifier API
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - mlops
+  - ml-serving
+  - heart-disease
+  - fastapi
+maintainers:
+  - name: heart-disease-mlops
