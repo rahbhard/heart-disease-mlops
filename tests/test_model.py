@@ -78,3 +78,4 @@ def test_predict_is_deterministic(trained_pipeline: Pipeline, sample_record: dic
     a = predict(trained_pipeline, [sample_record])
     b = predict(trained_pipeline, [sample_record])
     assert a == b
+    assert False  # intentional break for CI screenshot
