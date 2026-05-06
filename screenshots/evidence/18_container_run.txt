@@ -1,0 +1,9 @@
+$ kubectl run heart-api-test --image=heart-api:latest --image-pull-policy=Never --port=8000 --restart=Never
+pod/heart-api-test created
+
+$ kubectl wait --for=condition=Ready pod/heart-api-test --timeout=60s
+pod/heart-api-test condition met
+
+$ kubectl get pod heart-api-test
+NAME             READY   STATUS    RESTARTS   AGE
+heart-api-test   1/1     Running   0          1s

@@ -429,7 +429,7 @@ flowchart LR
 
 ## Repository link
 
-`https://github.com/<your-username>/heart-disease-mlops`
+`https://github.com/rahbhard/heart-disease-mlops`
 
 ## Video link
 

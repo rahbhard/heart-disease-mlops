@@ -1,0 +1,59 @@
+$ kubectl describe deployment heart-api -n heart-mlops
+----------------------------------------------------
+Name:                   heart-api
+Namespace:              heart-mlops
+CreationTimestamp:      Wed, 06 May 2026 15:22:06 +0530
+Labels:                 app=heart-api
+                        app.kubernetes.io/name=heart-api
+                        app.kubernetes.io/part-of=heart-disease-mlops
+                        app.kubernetes.io/version=0.1.0
+Annotations:            deployment.kubernetes.io/revision: 1
+Selector:               app=heart-api
+Replicas:               2 desired | 2 updated | 2 total | 2 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  0 max unavailable, 1 max surge
+Pod Template:
+  Labels:       app=heart-api
+                app.kubernetes.io/name=heart-api
+                app.kubernetes.io/version=0.1.0
+  Annotations:  prometheus.io/path: /metrics
+                prometheus.io/port: 8000
+                prometheus.io/scrape: true
+  Containers:
+   heart-api:
+    Image:      heart-api:latest
+    Port:       8000/TCP (http)
+    Host Port:  0/TCP (http)
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   256Mi
+    Liveness:   http-get http://:http/health delay=15s timeout=3s period=30s #success=1 #failure=3
+    Readiness:  http-get http://:http/health delay=5s timeout=3s period=10s #success=1 #failure=3
+    Environment:
+      MODEL_PATH:  /app/models/heart_pipeline.pkl
+      PORT:        8000
+    Mounts:
+      /tmp from tmp (rw)
+  Volumes:
+   tmp:
+    Type:          EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:        
+    SizeLimit:     <unset>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Progressing    True    NewReplicaSetAvailable
+  Available      True    MinimumReplicasAvailable
+OldReplicaSets:  <none>
+NewReplicaSet:   heart-api-5bbbfffcb5 (2/2 replicas created)
+Events:
+  Type    Reason             Age                 From                   Message
+  ----    ------             ----                ----                   -------
+  Normal  ScalingReplicaSet  3m5s                deployment-controller  Scaled down replica set heart-api-5bbbfffcb5 from 2 to 0
+  Normal  ScalingReplicaSet  111s (x2 over 11m)  deployment-controller  Scaled up replica set heart-api-5bbbfffcb5 from 0 to 2

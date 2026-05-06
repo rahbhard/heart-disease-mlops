@@ -1,0 +1,32 @@
+$ kubectl logs -l app=heart-api -n heart-mlops --tail=15
+
+{"name": "uvicorn.access", "message": "10.244.0.1:35766 - \"GET /health HTTP/1.1\" 200", "ts": "2026-05-06 10:12:44,306", "level": "INFO"}
+{"name": "heart-api", "message": "request", "event": "request", "request_id": "280acad994fd4b25aa2a4aa2c3605286", "method": "GET", "path": "/health", "status": 200, "latency_ms": 1.39, "client": "10.244.0.1", "ts": "2026-05-06 10:12:51,585", "level": "INFO"}
+{"name": "uvicorn.access", "message": "10.244.0.1:52110 - \"GET /health HTTP/1.1\" 200", "ts": "2026-05-06 10:12:51,585", "level": "INFO"}
+{"name": "heart-api", "message": "request", "event": "request", "request_id": "fcc6dee4bf444fb28553f849b45daba9", "method": "GET", "path": "/health", "status": 200, "latency_ms": 1.56, "client": "10.244.0.1", "ts": "2026-05-06 10:12:54,305", "level": "INFO"}
+{"name": "uvicorn.access", "message": "10.244.0.1:52122 - \"GET /health HTTP/1.1\" 200", "ts": "2026-05-06 10:12:54,305", "level": "INFO"}
+{"name": "heart-api", "message": "request", "event": "request", "request_id": "2e33c31462114418bc54dfcdfe40ff2e", "method": "GET", "path": "/health", "status": 200, "latency_ms": 1.36, "client": "10.244.0.1", "ts": "2026-05-06 10:13:04,305", "level": "INFO"}
+{"name": "uvicorn.access", "message": "10.244.0.1:38894 - \"GET /health HTTP/1.1\" 200", "ts": "2026-05-06 10:13:04,306", "level": "INFO"}
+{"name": "heart-api", "message": "request", "event": "request", "request_id": "fc11d4ae83cc4f269e975fa20f86eb1c", "method": "GET", "path": "/health", "status": 200, "latency_ms": 1.78, "client": "10.244.0.1", "ts": "2026-05-06 10:13:14,305", "level": "INFO"}
+{"name": "uvicorn.access", "message": "10.244.0.1:54588 - \"GET /health HTTP/1.1\" 200", "ts": "2026-05-06 10:13:14,306", "level": "INFO"}
+{"name": "heart-api", "message": "request", "event": "request", "request_id": "6a6151e623874eed850217ff1e1c5878", "method": "GET", "path": "/health", "status": 200, "latency_ms": 1.54, "client": "10.244.0.1", "ts": "2026-05-06 10:13:21,586", "level": "INFO"}
+{"name": "uvicorn.access", "message": "10.244.0.1:36148 - \"GET /health HTTP/1.1\" 200", "ts": "2026-05-06 10:13:21,586", "level": "INFO"}
+{"name": "heart-api", "message": "request", "event": "request", "request_id": "77eba2bf0a9544df8938d3fa7df10739", "method": "GET", "path": "/health", "status": 200, "latency_ms": 1.84, "client": "10.244.0.1", "ts": "2026-05-06 10:13:24,306", "level": "INFO"}
+{"name": "uvicorn.access", "message": "10.244.0.1:36160 - \"GET /health HTTP/1.1\" 200", "ts": "2026-05-06 10:13:24,307", "level": "INFO"}
+{"name": "heart-api", "message": "request", "event": "request", "request_id": "bb5c5d76d6544576987622239b607d24", "method": "GET", "path": "/health", "status": 200, "latency_ms": 1.34, "client": "10.244.0.1", "ts": "2026-05-06 10:13:34,306", "level": "INFO"}
+{"name": "uvicorn.access", "message": "10.244.0.1:52382 - \"GET /health HTTP/1.1\" 200", "ts": "2026-05-06 10:13:34,306", "level": "INFO"}
+{"name": "uvicorn.access", "message": "10.244.0.1:34108 - \"GET /health HTTP/1.1\" 200", "ts": "2026-05-06 10:12:51,597", "level": "INFO"}
+{"name": "heart-api", "message": "request", "event": "request", "request_id": "080d6ff689694a26bfc0bca47b02cbd2", "method": "GET", "path": "/health", "status": 200, "latency_ms": 1.19, "client": "10.244.0.1", "ts": "2026-05-06 10:12:53,298", "level": "INFO"}
+{"name": "uvicorn.access", "message": "10.244.0.1:34110 - \"GET /health HTTP/1.1\" 200", "ts": "2026-05-06 10:12:53,299", "level": "INFO"}
+{"name": "heart-api", "message": "request", "event": "request", "request_id": "feff8760cec64596a25c3612555742f8", "method": "GET", "path": "/health", "status": 200, "latency_ms": 1.6, "client": "10.244.0.1", "ts": "2026-05-06 10:13:03,299", "level": "INFO"}
+{"name": "uvicorn.access", "message": "10.244.0.1:49092 - \"GET /health HTTP/1.1\" 200", "ts": "2026-05-06 10:13:03,300", "level": "INFO"}
+{"name": "heart-api", "message": "request", "event": "request", "request_id": "a8c87e9a7194462f9c876d1ad4eb1716", "method": "GET", "path": "/health", "status": 200, "latency_ms": 1.76, "client": "10.244.0.1", "ts": "2026-05-06 10:13:13,300", "level": "INFO"}
+{"name": "uvicorn.access", "message": "10.244.0.1:38408 - \"GET /health HTTP/1.1\" 200", "ts": "2026-05-06 10:13:13,300", "level": "INFO"}
+{"name": "heart-api", "message": "request", "event": "request", "request_id": "7e23fe38a9dc4b33a6d0a7fc2558d326", "method": "GET", "path": "/health", "status": 200, "latency_ms": 1.07, "client": "10.244.0.1", "ts": "2026-05-06 10:13:21,596", "level": "INFO"}
+{"name": "uvicorn.access", "message": "10.244.0.1:50650 - \"GET /health HTTP/1.1\" 200", "ts": "2026-05-06 10:13:21,597", "level": "INFO"}
+{"name": "heart-api", "message": "request", "event": "request", "request_id": "94d534c461b544e5b233298dddc4ae25", "method": "GET", "path": "/health", "status": 200, "latency_ms": 1.52, "client": "10.244.0.1", "ts": "2026-05-06 10:13:23,299", "level": "INFO"}
+{"name": "uvicorn.access", "message": "10.244.0.1:50666 - \"GET /health HTTP/1.1\" 200", "ts": "2026-05-06 10:13:23,300", "level": "INFO"}
+{"name": "heart-api", "message": "request", "event": "request", "request_id": "48a6adc8ddc7455fa41501f21fdb94f8", "method": "GET", "path": "/health", "status": 200, "latency_ms": 1.69, "client": "10.244.0.1", "ts": "2026-05-06 10:13:33,299", "level": "INFO"}
+{"name": "uvicorn.access", "message": "10.244.0.1:50542 - \"GET /health HTTP/1.1\" 200", "ts": "2026-05-06 10:13:33,299", "level": "INFO"}
+{"name": "heart-api", "message": "request", "event": "request", "request_id": "c45f239dd9034e9091eaf35a2b828de8", "method": "GET", "path": "/metrics", "status": 200, "latency_ms": 1.41, "client": "10.244.0.1", "ts": "2026-05-06 10:13:38,505", "level": "INFO"}
+{"name": "uvicorn.access", "message": "10.244.0.1:57646 - \"GET /metrics HTTP/1.1\" 200", "ts": "2026-05-06 10:13:38,505", "level": "INFO"}

@@ -17,9 +17,16 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends build-essential && \
     rm -rf /var/lib/apt/lists/*
 
+# Install dependencies into an isolated virtualenv so the runtime stage has a
+# single self-contained location for both scripts and site-packages. This
+# avoids the pitfall of `pip install --prefix=/install` where the binaries
+# land on PATH but their site-packages are not on sys.path.
+RUN python -m venv /opt/venv
+ENV PATH=/opt/venv/bin:$PATH
+
 COPY requirements.txt .
 RUN pip install --upgrade pip && \
-    pip install --prefix=/install -r requirements.txt
+    pip install -r requirements.txt
 
 # ---------- Runtime stage ----------
 FROM python:${PYTHON_VERSION} AS runtime
@@ -29,7 +36,7 @@ ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     PORT=8000 \
     MODEL_PATH=/app/models/heart_pipeline.pkl \
-    PATH=/install/bin:$PATH \
+    PATH=/opt/venv/bin:$PATH \
     PYTHONPATH=/app
 
 RUN apt-get update && \
@@ -38,7 +45,7 @@ RUN apt-get update && \
     groupadd --system --gid 1001 app && \
     useradd  --system --uid 1001 --gid app --home /app --shell /sbin/nologin app
 
-COPY --from=builder /install /install
+COPY --from=builder /opt/venv /opt/venv
 
 WORKDIR /app
 

@@ -1,0 +1,10 @@
+$ curl -sS -X POST "$URL/predict" -H "Content-Type: application/json" -d @samples/sample_patient.json | python3 -m json.tool
+{
+    "prediction": 0,
+    "label": "no_disease",
+    "confidence": 0.8302,
+    "probability_disease": 0.1698,
+    "request_id": "353f4c4e917b416bbeca184bf7006762",
+    "model_version": "0.1.0"
+}
+HTTP 200

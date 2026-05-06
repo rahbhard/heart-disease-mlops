@@ -1,0 +1,5 @@
+$ kubectl get pods -n heart-mlops
+----------------------------------
+NAME                         READY   STATUS    RESTARTS   AGE
+heart-api-5bbbfffcb5-6t7zk   1/1     Running   0          75s
+heart-api-5bbbfffcb5-gzwhm   1/1     Running   0          75s

@@ -1,0 +1,18 @@
+$ kubectl get all -n heart-mlops
+(cluster-level overview - replaces the Minikube dashboard browser screenshot)
+
+NAME                             READY   STATUS    RESTARTS   AGE
+pod/heart-api-5bbbfffcb5-6t7zk   1/1     Running   0          14m
+pod/heart-api-5bbbfffcb5-gzwhm   1/1     Running   0          14m
+
+NAME                TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/heart-api   NodePort   10.101.13.216   <none>        80:30080/TCP   24m
+
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/heart-api   2/2     2            2           24m
+
+NAME                                   DESIRED   CURRENT   READY   AGE
+replicaset.apps/heart-api-5bbbfffcb5   2         2         2       24m
+
+NAME                                            REFERENCE              TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/heart-api   Deployment/heart-api   cpu: <unknown>/70%   2         5         2          24m

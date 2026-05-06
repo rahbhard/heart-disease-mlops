@@ -1,0 +1,16 @@
+$ minikube ip
+192.168.64.2
+
+$ URL="http://$(minikube ip):30080"; echo "$URL"
+http://192.168.64.2:30080
+
+$ curl -sS -w "
+HTTP %{http_code}
+" "$URL/health" | python3 -m json.tool
+{
+    "status": "ok",
+    "model_loaded": true,
+    "model_path": "/app/models/heart_pipeline.pkl",
+    "version": "0.1.0"
+}
+HTTP 200

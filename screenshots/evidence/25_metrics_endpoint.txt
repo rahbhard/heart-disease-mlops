@@ -1,0 +1,12 @@
+$ for i in $(seq 1 10); do curl -sS -o /dev/null -X POST "$URL/predict" -d @samples/sample_patient.json; done
+(generates 10 requests against the service)
+
+$ curl -s "$URL/metrics" | grep -E "^(http_requests_total|http_request_duration_seconds|predictions_total)" | head -20
+http_requests_total{handler="/predict",method="POST",status="2xx"} 5.0
+http_request_duration_seconds_bucket{handler="/predict",le="0.1",method="POST"} 5.0
+http_request_duration_seconds_bucket{handler="/predict",le="0.5",method="POST"} 5.0
+http_request_duration_seconds_bucket{handler="/predict",le="1.0",method="POST"} 5.0
+http_request_duration_seconds_bucket{handler="/predict",le="+Inf",method="POST"} 5.0
+http_request_duration_seconds_count{handler="/predict",method="POST"} 5.0
+http_request_duration_seconds_sum{handler="/predict",method="POST"} 0.025813666999056295
+http_request_duration_seconds_created{handler="/predict",method="POST"} 1.778061864827417e+09

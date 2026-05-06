@@ -270,6 +270,17 @@ minikube image ls | grep heart-api
 
 The build should succeed (multi-stage Python 3.11-slim) and the image should appear in `minikube image ls`.
 
+**Plan B - if Minikube's in-VM build fails with DNS / `connection refused` errors against `registry-1.docker.io`:** vfkit on macOS sometimes routes BuildKit's DNS through a host gateway that does not run a resolver, so the build never even reaches Docker Hub. Sidestep the VM's network entirely by building on the host (where DNS works) and loading the finished image into Minikube:
+
+```bash
+docker info | head -5                                        # confirm host Docker (OrbStack/Colima/Docker Desktop) is up
+docker build -t heart-api:latest -f api/Dockerfile .         # build on the host
+minikube image load heart-api:latest                         # copy into the Minikube VM
+minikube image ls | grep heart-api                           # verify it landed
+```
+
+The rest of the guide works unchanged because subsequent `kubectl run` / Deployment manifests use `--image-pull-policy=Never`, so Kubernetes uses the locally loaded image without contacting a registry.
+
 **Screenshots:**
 
 - `screenshots/14_image_build.png` - the successful build output (last 30-40 lines).
@@ -277,7 +288,7 @@ The build should succeed (multi-stage Python 3.11-slim) and the image should app
 
 **What we are showcasing:** Task 6 - Containerization.
 
-**Why this proof is needed:** The rubric requires "Build a Docker container for the model-serving API". `minikube image build` consumes a standard `Dockerfile` and produces an OCI image - the rubric is satisfied. The image-list screenshot proves the artefact persists for the next step.
+**Why this proof is needed:** The rubric requires "Build a Docker container for the model-serving API". `minikube image build` (or the host-build + `minikube image load` fallback) consumes a standard `Dockerfile` and produces an OCI image - the rubric is satisfied. The image-list screenshot proves the artefact persists for the next step.
 
 ---
 
