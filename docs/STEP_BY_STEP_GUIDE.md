@@ -193,28 +193,53 @@ Open the repo in the browser, click the **Actions** tab. Wait roughly 5 minutes 
 
 This is the most-missed marks-grabber in the whole assignment. The rubric reads "Pipeline must fail on code or test errors and give clear logs".
 
-```bash
-git checkout -b break-ci
-echo "    assert False  # intentional break for CI screenshot" >> tests/test_model.py
-git commit -am "force CI failure for screenshot"
-git push -u origin break-ci
-```
+> Note on triggers: `.github/workflows/ci.yml` only listens for pushes to `[main, master, develop]` or pull requests targeting `[main, master]`. Pushing to a side branch like `break-ci` *will not* start the workflow on its own - you must open a pull request so the `pull_request` trigger fires.
 
-Wait for the workflow to fail on the `break-ci` branch. Click into the failing test job and screenshot the error.
-
-**Screenshot:** `screenshots/11_gh_actions_fail.png` - the red workflow with the assertion error visible.
-
-Revert when done:
+Create the broken branch and add a self-contained failing test (using a heredoc so the appended line is a proper top-level test function, regardless of how `tests/test_model.py` happens to end):
 
 ```bash
 git checkout main
-git push origin --delete break-ci
+git pull
+git checkout -b break-ci
+
+cat >> tests/test_model.py <<'PY'
+
+
+def test_intentional_failure_for_ci_demo():
+    """Intentionally failing test to demonstrate CI fail-fast behaviour."""
+    assert False, "intentional break for CI screenshot"
+PY
+
+git commit -am "demo: intentional CI failure"
+git push -u origin break-ci
+```
+
+Open the PR using the link printed in the push output, e.g.:
+
+```
+https://github.com/<your-username>/heart-disease-mlops/pull/new/break-ci
+```
+
+Click **Create pull request** with `base: main` and `compare: break-ci`. CI will fire under the `pull_request` trigger and fail at the `Unit tests (pytest)` job within ~1 minute.
+
+Click into the failing job and screenshot the assertion error.
+
+**Screenshot:** `screenshots/11_gh_actions_fail.png` - the red workflow with the assertion error visible.
+
+Tear down when done:
+
+1. On the GitHub PR page click **Close pull request**, then **Delete branch**.
+2. Locally:
+
+```bash
+git checkout main
 git branch -D break-ci
+git push origin --delete break-ci   # only if the GitHub UI did not already delete it
 ```
 
 **What we are showcasing:** Task 5 - the CI fail-fast behaviour.
 
-**Why this proof is needed:** The rubric explicitly says "Pipeline must fail on code or test errors". A green run does not prove this - only a red run does. Most students submit only the green screenshot and lose marks here.
+**Why this proof is needed:** The rubric explicitly says "Pipeline must fail on code or test errors". A green run does not prove this - only a red run does. Most students submit only the green screenshot and lose marks here. Using a pull request also matches real team practice: CI gates merges, and you get to demonstrate that gate working.
 
 ---
 
