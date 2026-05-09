@@ -1,10 +1,10 @@
 # Screenshots Checklist
 
-Capture each item below at the indicated step in `docs/DEMO_RUNBOOK.md`. File names match the embeds inside `report.md`, so naming consistency is important.
+The PNGs below are evidence captures from the running pipeline. File names match the embeds inside `report.md`, so naming consistency matters when regenerating any of them.
 
 ## Task 1 - Data and EDA (5 marks)
 
-| File | What it shows | Captured at runbook step |
+| File | What it shows | Captured at |
 |------|---------------|--------------------------|
 | `00_data_download.png` | Terminal output of `python data/download_data.py` showing rows downloaded and cleaned | Step 1 |
 | `01_eda_histograms.png` | Numeric feature histograms split by target | auto-saved by notebook |
@@ -14,13 +14,13 @@ Capture each item below at the indicated step in `docs/DEMO_RUNBOOK.md`. File na
 
 ## Task 2 - Models + Cross-validation (8 marks)
 
-| File | What it shows | Captured at runbook step |
+| File | What it shows | Captured at |
 |------|---------------|--------------------------|
 | `04_train_console_output.png` | Terminal showing CV summary table for both models | Step 3 |
 
 ## Task 3 - MLflow Experiment Tracking (5 marks)
 
-| File | What it shows | Captured at runbook step |
+| File | What it shows | Captured at |
 |------|---------------|--------------------------|
 | `05_mlflow_runs.png` | MLflow runs list with both models | Step 4 |
 | `06_mlflow_artifacts.png` | A single run with logged artifacts (confusion matrix, ROC curve, model) | Step 4 |
@@ -28,14 +28,14 @@ Capture each item below at the indicated step in `docs/DEMO_RUNBOOK.md`. File na
 
 ## Task 4 - Packaging and reproducibility (7 marks)
 
-| File | What it shows | Captured at runbook step |
+| File | What it shows | Captured at |
 |------|---------------|--------------------------|
 | `08_fresh_venv_install.png` | Fresh `pip install -r requirements.txt` succeeds | one-time setup |
 | `09_inference_roundtrip.png` | Inference notebook successfully loading the pickle and predicting | Step 5 |
 
 ## Task 5 - Tests + CI/CD (8 marks)
 
-| File | What it shows | Captured at runbook step |
+| File | What it shows | Captured at |
 |------|---------------|--------------------------|
 | `13_pytest_local.png` | Local pytest run with coverage table | Step 6 |
 | `10_gh_actions_pass.png` | Green workflow run on GitHub Actions | Step 7 |
@@ -44,7 +44,7 @@ Capture each item below at the indicated step in `docs/DEMO_RUNBOOK.md`. File na
 
 ## Task 6 - Containerization (5 marks)
 
-| File | What it shows | Captured at runbook step |
+| File | What it shows | Captured at |
 |------|---------------|--------------------------|
 | `14_image_build.png` | `minikube image build` output (image built) | Step 8 |
 | `15_image_list.png` | `minikube image ls` showing the heart-api image | Step 8 |
@@ -54,7 +54,7 @@ Capture each item below at the indicated step in `docs/DEMO_RUNBOOK.md`. File na
 
 ## Task 7 - Kubernetes deployment (7 marks)
 
-| File | What it shows | Captured at runbook step |
+| File | What it shows | Captured at |
 |------|---------------|--------------------------|
 | `19_kubectl_get_pods.png` | Both deployment pods Running, 1/1 Ready | Step 10 |
 | `20_kubectl_get_svc.png` | NodePort service exposing port 80 -> 8000 | Step 10 |
@@ -65,7 +65,7 @@ Capture each item below at the indicated step in `docs/DEMO_RUNBOOK.md`. File na
 
 ## Task 8 - Monitoring and logging (3 marks)
 
-| File | What it shows | Captured at runbook step |
+| File | What it shows | Captured at |
 |------|---------------|--------------------------|
 | `25_metrics_endpoint.png` | `/metrics` showing `http_requests_total` and `http_request_duration_seconds` | Step 12 |
 | `26_kubectl_logs.png` | `kubectl logs ...` output with structured JSON request logs | Step 12 |

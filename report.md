@@ -1,8 +1,8 @@
 ---
 title: "Heart Disease MLOps - End-to-End Pipeline Report"
 subtitle: "MLOps Assignment 1 (S2-25_AMLCSZG523)"
-author: "<your name and BITS ID>"
-date: "<submission date>"
+author: "Rahul Bhardwaj — 2025CS05006"
+date: "9 May 2026"
 ---
 
 # Executive Summary
@@ -423,9 +423,8 @@ flowchart LR
 | Deployment manifests / Helm chart | `k8s/`, `helm/heart-api/` |
 | Screenshot folder | `screenshots/` |
 | Final 10-page report | this file (convert via `pandoc report.md -o report.docx --toc`) |
-| End-to-end pipeline video | record using `docs/VIDEO_SCRIPT.md`, save as `demo.mp4` |
+| End-to-end pipeline video | `docs/demo.mp4` |
 | Local access instructions | `docs/LOCAL_ACCESS.md` |
-| Demo runbook (sequential 14-step walkthrough) | `docs/DEMO_RUNBOOK.md` |
 
 ## Repository link
 
@@ -433,7 +432,7 @@ flowchart LR
 
 ## Video link
 
-`<paste video URL or "see demo.mp4 in submission zip">`
+See `demo.mp4` included in the submission zip.
 
 ---
 
