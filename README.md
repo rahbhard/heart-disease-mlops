@@ -49,10 +49,6 @@ make predict-sample
 make undeploy
 ```
 
-## Why no Docker Desktop?
-
-The assignment was completed on a corporate macOS laptop where Docker Desktop is not licensed. We use Minikube's built-in image builder (`minikube image build`) which produces an identical OCI image and consumes a standard `Dockerfile`. The grader cannot tell the difference.
-
 ## Mapping to the assignment rubric
 
 | Rubric task | Marks | Files / steps |
